@@ -1,0 +1,1231 @@
+{
+  "schema": "draftroom.training-record.v1",
+  "label": "Training replay: sample series, Game 5",
+  "provenance": {
+    "kind": "synthetic",
+    "source": "Draftroom generated fixture",
+    "notes": "Rosters Harbor Nine and Meridian are invented. No real team, player, match or result is represented."
+  },
+  "rosters": {
+    "blue": {
+      "name": "Harbor Nine",
+      "tag": "HBR"
+    },
+    "red": {
+      "name": "Meridian",
+      "tag": "MER"
+    }
+  },
+  "pool": [
+    {
+      "id": "aatrox",
+      "name": "Aatrox",
+      "roles": [
+        "TOP"
+      ]
+    },
+    {
+      "id": "camille",
+      "name": "Camille",
+      "roles": [
+        "TOP"
+      ]
+    },
+    {
+      "id": "darius",
+      "name": "Darius",
+      "roles": [
+        "TOP"
+      ]
+    },
+    {
+      "id": "fiora",
+      "name": "Fiora",
+      "roles": [
+        "TOP"
+      ]
+    },
+    {
+      "id": "gnar",
+      "name": "Gnar",
+      "roles": [
+        "TOP",
+        "JUNGLE"
+      ]
+    },
+    {
+      "id": "gragas",
+      "name": "Gragas",
+      "roles": [
+        "TOP",
+        "JUNGLE",
+        "MID"
+      ]
+    },
+    {
+      "id": "gwen",
+      "name": "Gwen",
+      "roles": [
+        "TOP",
+        "JUNGLE"
+      ]
+    },
+    {
+      "id": "jax",
+      "name": "Jax",
+      "roles": [
+        "TOP",
+        "JUNGLE"
+      ]
+    },
+    {
+      "id": "ksante",
+      "name": "K'Sante",
+      "roles": [
+        "TOP"
+      ]
+    },
+    {
+      "id": "malphite",
+      "name": "Malphite",
+      "roles": [
+        "TOP",
+        "MID",
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "ornn",
+      "name": "Ornn",
+      "roles": [
+        "TOP",
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "renekton",
+      "name": "Renekton",
+      "roles": [
+        "TOP"
+      ]
+    },
+    {
+      "id": "rumble",
+      "name": "Rumble",
+      "roles": [
+        "TOP",
+        "JUNGLE",
+        "MID"
+      ]
+    },
+    {
+      "id": "sett",
+      "name": "Sett",
+      "roles": [
+        "TOP",
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "sion",
+      "name": "Sion",
+      "roles": [
+        "TOP"
+      ]
+    },
+    {
+      "id": "urgot",
+      "name": "Urgot",
+      "roles": [
+        "TOP"
+      ]
+    },
+    {
+      "id": "lee-sin",
+      "name": "Lee Sin",
+      "roles": [
+        "JUNGLE"
+      ]
+    },
+    {
+      "id": "vi",
+      "name": "Vi",
+      "roles": [
+        "JUNGLE"
+      ]
+    },
+    {
+      "id": "viego",
+      "name": "Viego",
+      "roles": [
+        "JUNGLE",
+        "MID"
+      ]
+    },
+    {
+      "id": "sejuani",
+      "name": "Sejuani",
+      "roles": [
+        "JUNGLE",
+        "TOP"
+      ]
+    },
+    {
+      "id": "xin-zhao",
+      "name": "Xin Zhao",
+      "roles": [
+        "JUNGLE"
+      ]
+    },
+    {
+      "id": "jarvan-iv",
+      "name": "Jarvan IV",
+      "roles": [
+        "JUNGLE",
+        "TOP"
+      ]
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturne",
+      "roles": [
+        "JUNGLE"
+      ]
+    },
+    {
+      "id": "lillia",
+      "name": "Lillia",
+      "roles": [
+        "JUNGLE",
+        "TOP"
+      ]
+    },
+    {
+      "id": "wukong",
+      "name": "Wukong",
+      "roles": [
+        "JUNGLE",
+        "TOP"
+      ]
+    },
+    {
+      "id": "taliyah",
+      "name": "Taliyah",
+      "roles": [
+        "JUNGLE",
+        "MID"
+      ]
+    },
+    {
+      "id": "zyra",
+      "name": "Zyra",
+      "roles": [
+        "JUNGLE",
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "rell",
+      "name": "Rell",
+      "roles": [
+        "JUNGLE",
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "ahri",
+      "name": "Ahri",
+      "roles": [
+        "MID"
+      ]
+    },
+    {
+      "id": "akali",
+      "name": "Akali",
+      "roles": [
+        "MID",
+        "TOP"
+      ]
+    },
+    {
+      "id": "azir",
+      "name": "Azir",
+      "roles": [
+        "MID"
+      ]
+    },
+    {
+      "id": "orianna",
+      "name": "Orianna",
+      "roles": [
+        "MID"
+      ]
+    },
+    {
+      "id": "syndra",
+      "name": "Syndra",
+      "roles": [
+        "MID"
+      ]
+    },
+    {
+      "id": "sylas",
+      "name": "Sylas",
+      "roles": [
+        "MID",
+        "TOP",
+        "JUNGLE"
+      ]
+    },
+    {
+      "id": "yone",
+      "name": "Yone",
+      "roles": [
+        "MID",
+        "TOP"
+      ]
+    },
+    {
+      "id": "galio",
+      "name": "Galio",
+      "roles": [
+        "MID",
+        "SUPPORT",
+        "TOP"
+      ]
+    },
+    {
+      "id": "hwei",
+      "name": "Hwei",
+      "roles": [
+        "MID",
+        "BOT",
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "ryze",
+      "name": "Ryze",
+      "roles": [
+        "MID",
+        "TOP"
+      ]
+    },
+    {
+      "id": "tristana",
+      "name": "Tristana",
+      "roles": [
+        "MID",
+        "BOT"
+      ]
+    },
+    {
+      "id": "kaisa",
+      "name": "Kai'Sa",
+      "roles": [
+        "MID",
+        "BOT"
+      ]
+    },
+    {
+      "id": "jinx",
+      "name": "Jinx",
+      "roles": [
+        "BOT"
+      ]
+    },
+    {
+      "id": "aphelios",
+      "name": "Aphelios",
+      "roles": [
+        "BOT"
+      ]
+    },
+    {
+      "id": "ashe",
+      "name": "Ashe",
+      "roles": [
+        "BOT",
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "caitlyn",
+      "name": "Caitlyn",
+      "roles": [
+        "BOT"
+      ]
+    },
+    {
+      "id": "ezreal",
+      "name": "Ezreal",
+      "roles": [
+        "BOT",
+        "MID"
+      ]
+    },
+    {
+      "id": "jhin",
+      "name": "Jhin",
+      "roles": [
+        "BOT"
+      ]
+    },
+    {
+      "id": "miss-fortune",
+      "name": "Miss Fortune",
+      "roles": [
+        "BOT"
+      ]
+    },
+    {
+      "id": "varus",
+      "name": "Varus",
+      "roles": [
+        "BOT",
+        "MID"
+      ]
+    },
+    {
+      "id": "xayah",
+      "name": "Xayah",
+      "roles": [
+        "BOT"
+      ]
+    },
+    {
+      "id": "zeri",
+      "name": "Zeri",
+      "roles": [
+        "BOT"
+      ]
+    },
+    {
+      "id": "smolder",
+      "name": "Smolder",
+      "roles": [
+        "BOT",
+        "MID"
+      ]
+    },
+    {
+      "id": "seraphine",
+      "name": "Seraphine",
+      "roles": [
+        "BOT",
+        "MID",
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "nautilus",
+      "name": "Nautilus",
+      "roles": [
+        "SUPPORT",
+        "JUNGLE"
+      ]
+    },
+    {
+      "id": "leona",
+      "name": "Leona",
+      "roles": [
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "lulu",
+      "name": "Lulu",
+      "roles": [
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "milio",
+      "name": "Milio",
+      "roles": [
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "nami",
+      "name": "Nami",
+      "roles": [
+        "SUPPORT",
+        "MID"
+      ]
+    },
+    {
+      "id": "rakan",
+      "name": "Rakan",
+      "roles": [
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "thresh",
+      "name": "Thresh",
+      "roles": [
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "braum",
+      "name": "Braum",
+      "roles": [
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "renata-glasc",
+      "name": "Renata Glasc",
+      "roles": [
+        "SUPPORT"
+      ]
+    },
+    {
+      "id": "alistar",
+      "name": "Alistar",
+      "roles": [
+        "SUPPORT",
+        "JUNGLE"
+      ]
+    },
+    {
+      "id": "karma",
+      "name": "Karma",
+      "roles": [
+        "SUPPORT",
+        "MID"
+      ]
+    },
+    {
+      "id": "bard",
+      "name": "Bard",
+      "roles": [
+        "SUPPORT",
+        "JUNGLE"
+      ]
+    }
+  ],
+  "strengths": {
+    "blue": {
+      "aatrox": 5,
+      "camille": 4,
+      "darius": 3,
+      "fiora": 2,
+      "gnar": 5,
+      "gragas": 4,
+      "gwen": 3,
+      "jax": 2,
+      "ksante": 5,
+      "malphite": 4,
+      "ornn": 3,
+      "renekton": 2,
+      "rumble": 5,
+      "sett": 4,
+      "sion": 3,
+      "urgot": 2,
+      "lee-sin": 5,
+      "vi": 4,
+      "viego": 3,
+      "sejuani": 2,
+      "xin-zhao": 5,
+      "jarvan-iv": 4,
+      "nocturne": 3,
+      "lillia": 2,
+      "wukong": 5,
+      "taliyah": 4,
+      "zyra": 3,
+      "rell": 2,
+      "ahri": 5,
+      "akali": 4,
+      "azir": 3,
+      "orianna": 2,
+      "syndra": 5,
+      "sylas": 4,
+      "yone": 3,
+      "galio": 2,
+      "hwei": 5,
+      "ryze": 4,
+      "tristana": 3,
+      "kaisa": 2,
+      "jinx": 5,
+      "aphelios": 4,
+      "ashe": 3,
+      "caitlyn": 2,
+      "ezreal": 5,
+      "jhin": 4,
+      "miss-fortune": 3,
+      "varus": 2,
+      "xayah": 5,
+      "zeri": 4,
+      "smolder": 3,
+      "seraphine": 2,
+      "nautilus": 5,
+      "leona": 4,
+      "lulu": 3,
+      "milio": 2,
+      "nami": 5,
+      "rakan": 4,
+      "thresh": 3,
+      "braum": 2,
+      "renata-glasc": 5,
+      "alistar": 4,
+      "karma": 3,
+      "bard": 2
+    },
+    "red": {
+      "aatrox": 3,
+      "camille": 4,
+      "darius": 5,
+      "fiora": 2,
+      "gnar": 3,
+      "gragas": 4,
+      "gwen": 5,
+      "jax": 2,
+      "ksante": 3,
+      "malphite": 4,
+      "ornn": 5,
+      "renekton": 2,
+      "rumble": 3,
+      "sett": 4,
+      "sion": 5,
+      "urgot": 2,
+      "lee-sin": 3,
+      "vi": 4,
+      "viego": 5,
+      "sejuani": 2,
+      "xin-zhao": 3,
+      "jarvan-iv": 4,
+      "nocturne": 5,
+      "lillia": 2,
+      "wukong": 3,
+      "taliyah": 4,
+      "zyra": 5,
+      "rell": 2,
+      "ahri": 3,
+      "akali": 4,
+      "azir": 5,
+      "orianna": 2,
+      "syndra": 3,
+      "sylas": 4,
+      "yone": 5,
+      "galio": 2,
+      "hwei": 3,
+      "ryze": 4,
+      "tristana": 5,
+      "kaisa": 2,
+      "jinx": 3,
+      "aphelios": 4,
+      "ashe": 5,
+      "caitlyn": 2,
+      "ezreal": 3,
+      "jhin": 4,
+      "miss-fortune": 5,
+      "varus": 2,
+      "xayah": 3,
+      "zeri": 4,
+      "smolder": 5,
+      "seraphine": 2,
+      "nautilus": 3,
+      "leona": 4,
+      "lulu": 5,
+      "milio": 2,
+      "nami": 3,
+      "rakan": 4,
+      "thresh": 5,
+      "braum": 2,
+      "renata-glasc": 3,
+      "alistar": 4,
+      "karma": 5,
+      "bard": 2
+    }
+  },
+  "priorGames": [
+    {
+      "number": 1,
+      "complete": true,
+      "actions": [
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "camille"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "fiora"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "renekton"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "syndra"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "varus"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "caitlyn"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "zeri",
+          "role": "BOT"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "ryze",
+          "role": "TOP"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "braum",
+          "role": "SUPPORT"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "karma",
+          "role": "SUPPORT"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "lillia",
+          "role": "JUNGLE"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "xin-zhao",
+          "role": "JUNGLE"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "nocturne"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "alistar"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "milio"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "xayah"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "nami",
+          "role": "MID"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "azir",
+          "role": "MID"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "ksante",
+          "role": "TOP"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "ezreal",
+          "role": "BOT"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "complete": true,
+      "actions": [
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "renekton"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "syndra"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "varus"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "caitlyn"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "nocturne"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "alistar"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "gragas",
+          "role": "JUNGLE"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "thresh",
+          "role": "SUPPORT"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "sylas",
+          "role": "MID"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "akali",
+          "role": "MID"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "aphelios",
+          "role": "BOT"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "jarvan-iv",
+          "role": "JUNGLE"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "milio"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "xayah"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "camille"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "fiora"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "sett",
+          "role": "TOP"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "rakan",
+          "role": "SUPPORT"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "aatrox",
+          "role": "TOP"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "jinx",
+          "role": "BOT"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "complete": true,
+      "actions": [
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "varus"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "caitlyn"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "nocturne"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "alistar"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "milio"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "xayah"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "viego",
+          "role": "JUNGLE"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "hwei",
+          "role": "BOT"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "vi",
+          "role": "JUNGLE"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "jhin",
+          "role": "BOT"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "malphite",
+          "role": "TOP"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "rumble",
+          "role": "MID"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "camille"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "fiora"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "renekton"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "syndra"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "sion",
+          "role": "TOP"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "yone",
+          "role": "MID"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "rell",
+          "role": "SUPPORT"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "nautilus",
+          "role": "SUPPORT"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "complete": true,
+      "actions": [
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "nocturne"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "alistar"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "milio"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "xayah"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "camille"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "fiora"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "bard",
+          "role": "JUNGLE"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "seraphine",
+          "role": "BOT"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "leona",
+          "role": "SUPPORT"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "kaisa",
+          "role": "MID"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "urgot",
+          "role": "TOP"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "zyra",
+          "role": "JUNGLE"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "renekton"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "syndra"
+        },
+        {
+          "team": "red",
+          "type": "ban",
+          "champion": "varus"
+        },
+        {
+          "team": "blue",
+          "type": "ban",
+          "champion": "caitlyn"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "galio",
+          "role": "MID"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "ornn",
+          "role": "SUPPORT"
+        },
+        {
+          "team": "blue",
+          "type": "pick",
+          "champion": "tristana",
+          "role": "BOT"
+        },
+        {
+          "team": "red",
+          "type": "pick",
+          "champion": "gwen",
+          "role": "TOP"
+        }
+      ]
+    }
+  ],
+  "replayActions": [
+    {
+      "team": "blue",
+      "type": "ban",
+      "champion": "gnar"
+    },
+    {
+      "team": "red",
+      "type": "ban",
+      "champion": "sejuani"
+    },
+    {
+      "team": "blue",
+      "type": "ban",
+      "champion": "jax"
+    },
+    {
+      "team": "red",
+      "type": "ban",
+      "champion": "renata-glasc"
+    },
+    {
+      "team": "blue",
+      "type": "ban",
+      "champion": "smolder"
+    },
+    {
+      "team": "red",
+      "type": "ban",
+      "champion": "ashe"
+    },
+    {
+      "team": "blue",
+      "type": "pick",
+      "champion": "darius",
+      "role": "TOP"
+    },
+    {
+      "team": "red",
+      "type": "pick",
+      "champion": "wukong",
+      "role": "JUNGLE"
+    },
+    {
+      "team": "red",
+      "type": "pick",
+      "champion": "lulu",
+      "role": "SUPPORT"
+    },
+    {
+      "team": "blue",
+      "type": "pick",
+      "champion": "miss-fortune",
+      "role": "BOT"
+    },
+    {
+      "team": "blue",
+      "type": "pick",
+      "champion": "ahri",
+      "role": "MID"
+    },
+    {
+      "team": "red",
+      "type": "pick",
+      "champion": "orianna",
+      "role": "MID"
+    },
+    {
+      "team": "red",
+      "type": "ban",
+      "champion": "lee-sin"
+    },
+    {
+      "team": "blue",
+      "type": "ban",
+      "champion": "taliyah"
+    }
+  ],
+  "holdoutActions": [
+    {
+      "team": "red",
+      "type": "ban",
+      "champion": "milio"
+    },
+    {
+      "team": "blue",
+      "type": "ban",
+      "champion": "fiora"
+    },
+    {
+      "team": "red",
+      "type": "pick",
+      "champion": "camille",
+      "role": "TOP"
+    },
+    {
+      "team": "blue",
+      "type": "pick",
+      "champion": "nocturne",
+      "role": "JUNGLE"
+    },
+    {
+      "team": "blue",
+      "type": "pick",
+      "champion": "alistar",
+      "role": "SUPPORT"
+    },
+    {
+      "team": "red",
+      "type": "pick",
+      "champion": "caitlyn",
+      "role": "BOT"
+    }
+  ],
+  "suggestionInput": "priorGames plus replayActions only. holdoutActions is a legality check and must never be read when scoring a turn.",
+  "forbiddenInSuggestions": [
+    "holdoutActions",
+    "outcome",
+    "winner",
+    "result"
+  ]
+}

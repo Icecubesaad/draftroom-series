@@ -1,0 +1,27 @@
+1
+00:00:00,360 --> 00:00:07,283
+A coach has one ban left in game five. Which choice leaves enough champions to finish the draft?
+
+2
+00:00:07,860 --> 00:00:15,818
+Draftroom tracks both teams across a Fearless series. Here, the rosters and training history are synthetic.
+
+3
+00:00:16,375 --> 00:00:24,093
+Open the training replay. Forty previous picks are already locked. Earlier bans have reset.
+
+4
+00:00:24,657 --> 00:00:32,945
+Fast forward to the last ban. Ten candidates remain. Two roles can still depend on the same champion.
+
+5
+00:00:33,516 --> 00:00:41,729
+Branch here and compare the possible bans. The evidence panel checks whether every remaining role can get a different champion.
+
+6
+00:00:42,344 --> 00:00:51,907
+The recommendation trace explains the order using information available at each turn. These scores are heuristics, not win probabilities.
+
+7
+00:00:52,485 --> 00:00:59,583
+Choose a ban, then undo it to explore the alternative. The coach keeps control of the decision.

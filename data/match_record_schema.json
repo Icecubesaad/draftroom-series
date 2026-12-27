@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://draftroom.local/schemas/match_record.schema.json",
+  "title": "Draftroom training or match record",
+  "description": "A leg of a best-of-five Fearless series. Default records are synthetic. Real records require provenance.kind = authorized-match, consent = true and a source or permission reference. This schema checks shape; tools/validate_dataset.py checks turn order, Fearless locks, role eligibility and pool completeness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "label", "provenance", "rosters", "pool", "strengths", "priorGames", "replayActions"],
+  "properties": {
+    "schema": { "const": "draftroom.training-record.v1" },
+    "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "provenance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["kind"],
+          "properties": {
+            "kind": { "const": "synthetic" },
+            "source": { "type": "string" },
+            "notes": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["kind", "consent", "source"],
+          "properties": {
+            "kind": { "const": "authorized-match" },
+            "consent": { "const": true },
+            "source": { "type": "string", "minLength": 1, "description": "Permission reference, not a credential or private contact detail." },
+            "notes": { "type": "string" },
+            "tournament": { "type": "string" },
+            "playedOn": { "type": "string", "format": "date" }
+          }
+        }
+      ]
+    },
+    "rosters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blue", "red"],
+      "properties": {
+        "blue": { "$ref": "#/$defs/team" },
+        "red": { "$ref": "#/$defs/team" }
+      }
+    },
+    "pool": {
+      "type": "array",
+      "minItems": 40,
+      "items": { "$ref": "#/$defs/champion" }
+    },
+    "strengths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blue", "red"],
+      "properties": {
+        "blue": { "$ref": "#/$defs/strengthTable" },
+        "red": { "$ref": "#/$defs/strengthTable" }
+      }
+    },
+    "priorGames": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["number", "complete", "actions"],
+        "properties": {
+          "number": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "complete": { "const": true },
+          "actions": {
+            "type": "array",
+            "minItems": 20,
+            "maxItems": 20,
+            "items": { "$ref": "#/$defs/action" }
+          }
+        }
+      }
+    },
+    "replayActions": {
+      "type": "array",
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/action" },
+      "description": "Actions from the open game that a recommendation is allowed to see. The current suggestion may read only the prefix before its own turn."
+    },
+    "holdoutActions": {
+      "type": "array",
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/action" },
+      "description": "Optional legality-only continuation. Never an input to a suggestion or score."
+    },
+    "suggestionInput": { "type": "string" },
+    "forbiddenInSuggestions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "tag": { "type": "string", "maxLength": 4 }
+      }
+    },
+    "champion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "roles"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["TOP", "JUNGLE", "MID", "BOT", "SUPPORT"] }
+        }
+      }
+    },
+    "strengthTable": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 5 }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["team", "type", "champion"],
+      "properties": {
+        "team": { "enum": ["blue", "red"] },
+        "type": { "enum": ["ban", "pick"] },
+        "champion": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "role": { "enum": ["TOP", "JUNGLE", "MID", "BOT", "SUPPORT"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "pick" } }, "required": ["type"] },
+          "then": { "required": ["role"] },
+          "else": { "not": { "required": ["role"] } }
+        }
+      ]
+    }
+  }
+}
