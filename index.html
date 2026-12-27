@@ -484,6 +484,14 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   }
+#both-sides{margin:14px 0 18px;padding:12px 0;border-block:1px solid var(--rule-strong);font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+#both-sides h3{font:600 22px/1.12 var(--serif);color:var(--white);margin:0 0 6px}
+#both-sides p{margin:0 0 8px}
+#both-sides div{margin:10px 0}
+#both-sides strong{color:var(--iris-text)}
+#both-sides div+div strong{color:var(--bronze-text)}
+#both-sides .btn{min-height:34px}#final-ban[hidden]{display:none}
+.header-actions{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -526,6 +534,7 @@
   </div>
   <div class="header-actions">
     <span class="save-state" id="save-state">Saved in this browser</span>
+    <button class="btn iris" type="button" id="final-ban">Try game five</button>
     <button class="btn" type="button" id="btn-data">Pool &amp; data</button>
     <button class="btn" type="button" id="btn-new">New series</button>
   </div>
@@ -602,6 +611,7 @@
       <label for="path-a">Path A<select id="path-a"></select></label>
       <label for="path-b">Path B<select id="path-b"></select></label>
     </div>
+    <section id="both-sides" aria-label="Shared champion pool" tabindex="-1" hidden></section>
     <div class="compare-grid" id="compare-grid"></div>
     <div class="matrix-wrap" id="matrix-wrap" tabindex="0" role="region" aria-label="Availability matrix"></div>
     <div class="trace-head">

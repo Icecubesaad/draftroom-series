@@ -586,6 +586,27 @@
     return byRole;
   }
 
+// A single champion cannot fill two roles, even when those roles are on opposite teams.
+  function sharedPool(state) {
+    var slots = [];
+    ['blue','red'].forEach(function(team) {
+      openRoles(state,team).forEach(function(role) { slots.push({team:team,role:role}); });
+    });
+    var picks = pickedIds(state);
+    var locked = {};
+    bansInGame(state,state.games.length-1).forEach(function(b){locked[b.champion]=true;});
+    var candidates = state.pool.filter(function(c){return !picks[c.id] && !locked[c.id];});
+    var matched = matchSlots(candidates,{},slots);
+    var critical = [];
+    // A champion is forced if removing them makes the best joint assignment smaller.
+    if(matched===slots.length && slots.length){
+      critical = candidates.filter(function(c){
+        return matchSlots(candidates,{[c.id]:true},slots)<matched;
+      }).map(function(c){return c.name;});
+    }
+    return {matched:matched,total:slots.length,critical:critical};
+  }
+
   function evaluateCandidate(state, championId, role) {
     var st = getStatus(state);
     if (!st.turn) return { ok: false, error: 'No turn is open.' };
@@ -821,7 +842,7 @@
     getStatus: getStatus, currentGame: currentGame, picksInGame: picksInGame,
     bansInGame: bansInGame, pickedIds: pickedIds, pickedInGame: pickedInGame,
     findPickGame: findPickGame, roleNeeds: roleNeeds, seriesSlots: seriesSlots,
-    matchSlots: matchSlots, computeCoverage: computeCoverage, describeCoverage: describeCoverage,
+    sharedPool: sharedPool, matchSlots: matchSlots, computeCoverage: computeCoverage, describeCoverage: describeCoverage,
     coverageSummary: coverageSummary, openRoles: openRoles, validateAction: validateAction,
     rankRecommendations: rankRecommendations, applyAction: applyAction, completeGame: completeGame,
     candidatesFor: candidatesFor, allLegalForTurn: allLegalForTurn, availabilityByRole: availabilityByRole,

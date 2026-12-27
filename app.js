@@ -655,6 +655,69 @@
       '</article>';
   }
 
+function coachView(resA,resB) {
+    const host=$('both-sides');
+    host.hidden=!resA || !resB || resA.champion.id===resB.champion.id;
+    if(host.hidden)return;
+    const rows=[resA,resB].map(res=>({name:res.champion.name, net:E.sharedPool(res.post)}));
+    const turn=E.getStatus(S()).turn;
+    const label=turn.type==='ban'?'Ban ':'Pick ';
+    const line = ({name,net})=>label+name+' · '+net.matched+'/'+net.total+' slots';
+    function reason(net){
+      if(net.matched<net.total) return (net.total-net.matched)+' role shortfall across both teams.';
+      if(!net.total)return 'Both lineups are complete.';
+      if(!net.critical.length)return 'No single champion is essential.';
+      return 'Must keep '+net.critical.join(', ')+'.';
+    }
+    const safe=rows.filter(x=>x.net.matched===x.net.total);
+    const title=safe.length===1?label+safe[0].name+' to keep both lineups possible':safe.length?'Both paths leave a legal lineup':'Neither path fills every role';
+    host.innerHTML='<h3>'+esc(title)+'</h3><p>Across both teams, each champion counts once. Assumes no further bans.</p>'+
+      rows.map(x=>'<div><strong>'+esc(line(x))+'</strong><br>'+esc(reason(x.net))+'</div>').join('')+
+      '<button type="button" class="btn" id="coach-notes">Save comparison</button>';
+    $('coach-notes').onclick=()=>{
+      const s=S();
+      const content=['# Game '+s.games.length+' · '+s.blue.name+' vs '+s.red.name,
+        'Turn '+(E.currentGame(s).actions.length+1)+' · '+cap(turn.team)+' to '+turn.type,
+        title,'Each champion counts once across both teams. Assumes no further bans.',
+        ...rows.map(x=>line(x)+' — '+reason(x.net)),
+        'Draft history',...s.games.map((g,i)=>'Game '+(i+1)+' — '+g.actions.map(a=>a.team+' '+a.type+' '+a.champion+(a.role?' ('+a.role+')':'')).join(', '))
+      ].join('\n\n');
+      const url=URL.createObjectURL(new Blob([content],{type:'text/markdown;charset=utf-8'}));
+      const a=document.createElement('a');a.href=url;a.download='game-'+s.games.length+'-comparison.md';a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+    };
+  }
+
+  function tryFinalBan(){
+    if(!isPristine() || ui.replay || !samplePool())return;
+    const session=E.createSession(buildTrainingBase());
+    for(const action of F.trainingReplayActions()){
+      const result=E.sessionCommit(session,action);
+      if(!result.ok){toast(result.error,true);return;}
+    }
+    ui.session=session;
+    resetInteraction();
+    // Contrast the tightest and most forgiving legal paths with the same evaluator.
+    const paths=E.allLegalForTurn(S()).map(c=>{
+      const res=E.evaluateCandidate(S(),c.id,null);
+      const net=E.sharedPool(res.post);
+      return {id:c.id,slack:net.matched*100-net.critical.length};
+    }).sort((a,b)=>a.slack-b.slack);
+    ui.pathA=paths[0].id;
+    ui.pathB=paths[paths.length-1].id;
+    saveAuto();
+    renderAll();
+    if(window.innerWidth<=1080)setMobileTab('evidence');
+    $('both-sides').scrollIntoView({block:'center',inline:'nearest'});
+    $('both-sides').focus({preventScroll:true});
+    announce('Game five. Compare the last ban across both lineups.');
+  }
+
+  function samplePool(){
+    const s=S();
+    return ['pool','strengths','blue','red'].every(k=>JSON.stringify(s[k])===JSON.stringify(({pool:F.SAMPLE_POOL,strengths:F.DEFAULT_STRENGTHS,blue:F.SAMPLE_ROSTERS.blue,red:F.SAMPLE_ROSTERS.red})[k]));
+  }
+
   function renderEvidence() {
     var s = S();
     var st = E.getStatus(s);
@@ -694,6 +757,7 @@
       });
       matrixHtml += '</tbody></table>';
     }
+    coachView(resA,resB);
     $('matrix-wrap').innerHTML = matrixHtml;
 
     renderTrace();
@@ -763,6 +827,7 @@
   /* ---------- full render ---------- */
   function renderAll(focusSelector) {
     ensureRole();
+    $('final-ban').hidden=!isPristine() || !!ui.replay || !samplePool();
     renderClock();
     renderRoster();
     renderScout();
@@ -1250,6 +1315,7 @@
 
   /* ---------- event wiring ---------- */
   function wire() {
+    $('final-ban').addEventListener('click',tryFinalBan);
     $('btn-data').addEventListener('click', function () { openDialog('pool'); });
     $('btn-new').addEventListener('click', function () { newSampleSeries(false); });
 
