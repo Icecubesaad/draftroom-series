@@ -586,7 +586,89 @@
     return byRole;
   }
 
-// A single champion cannot fill two roles, even when those roles are on opposite teams.
+  /* One concrete legal completion of the current game's remaining picks.
+     A completion is fixed only after the final ban, when no further bans can
+     remove a champion. Each champion fills at most one open role across both
+     teams, so the same champion never appears twice. */
+  function completionPlan(state) {
+    var st = getStatus(state);
+    if (st.seriesComplete) {
+      return { available: false, possible: false, teams: { blue: [], red: [] }, blockers: [], reason: 'The series is complete.' };
+    }
+    if (st.awaitingClose) {
+      return { available: true, possible: true, teams: { blue: [], red: [] }, blockers: [], reason: '' };
+    }
+    if (!st.turn) {
+      return { available: false, possible: false, teams: { blue: [], red: [] }, blockers: [], reason: 'The game is complete.' };
+    }
+    // The pool is fixed only once the last ban of this game is on the record.
+    // Count recorded bans instead of trusting a turn index: after Blue ban 5 the
+    // game holds 16 actions and all ten bans are done, so picks may be completed.
+    var totalBans = TURN_ORDER.filter(function (t) { return t.type === 'ban'; }).length;
+    var bansDone = bansInGame(state, state.games.length - 1).length;
+    if (st.turn.type === 'ban' || bansDone < totalBans) {
+      return { available: false, possible: false, teams: { blue: [], red: [] }, blockers: [], reason: 'Bans still remain in this game. A lineup cannot be fixed yet.' };
+    }
+    var picked = pickedIds(state);
+    var banned = {};
+    bansInGame(state, state.games.length - 1).forEach(function (b) { banned[b.champion] = true; });
+    var available = state.pool.filter(function (c) { return !picked[c.id] && !banned[c.id]; });
+    var slots = [];
+    ['blue', 'red'].forEach(function (team) {
+      openRoles(state, team).forEach(function (role) { slots.push({ team: team, role: role }); });
+    });
+    if (!slots.length) {
+      return { available: true, possible: true, teams: { blue: [], red: [] }, blockers: [], reason: '' };
+    }
+
+    var options = {};
+    slots.forEach(function (slot, i) {
+      options[i] = available.filter(function (c) { return c.roles.indexOf(slot.role) !== -1; });
+    });
+    var order = slots.map(function (_, i) { return i; }).sort(function (a, b) {
+      if (options[a].length !== options[b].length) return options[a].length - options[b].length;
+      return a - b;
+    });
+    var used = {};
+    var assigned = {};
+
+    function place(n) {
+      if (n === order.length) return true;
+      var si = order[n];
+      var list = options[si];
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        if (used[c.id]) continue;
+        used[c.id] = true;
+        assigned[si] = c;
+        if (place(n + 1)) return true;
+        delete used[c.id];
+        delete assigned[si];
+      }
+      return false;
+    }
+
+    var possible = place(0);
+    if (!possible) {
+      var blockers = slots.filter(function (_, i) { return options[i].length === 0; }).map(function (slot) {
+        return { team: slot.team, role: slot.role };
+      });
+      return {
+        available: true, possible: false, teams: { blue: [], red: [] }, blockers: blockers,
+        reason: blockers.length
+          ? 'No legal champion remains for ' + blockers.map(function (b) { return cap(b.team) + ' ' + roleName(b.role); }).join(', ') + '.'
+          : 'The remaining champions cannot cover every open role with distinct picks.'
+      };
+    }
+
+    var teams = { blue: [], red: [] };
+    slots.forEach(function (slot, i) {
+      teams[slot.team].push({ team: slot.team, role: slot.role, champion: assigned[i].id, championName: assigned[i].name });
+    });
+    return { available: true, possible: true, teams: teams, blockers: [], reason: '' };
+  }
+
+  // A single champion cannot fill two roles, even when those roles are on opposite teams.
   function sharedPool(state) {
     var slots = [];
     ['blue','red'].forEach(function(team) {
@@ -633,7 +715,8 @@
       coverage: { blue: blueCov, red: redCov },
       availableByRole: byRole,
       warning: describeCoverage(focusCov),
-      verdict: coverageSummary(focusCov)
+      verdict: coverageSummary(focusCov),
+      completion: completionPlan(post)
     };
   }
 
@@ -647,7 +730,8 @@
       focusTeam: result.focusTeam,
       coverage: result.focusCoverage,
       verdict: result.verdict,
-      warning: result.warning
+      warning: result.warning,
+      completion: result.completion
     };
   }
 
@@ -842,7 +926,7 @@
     getStatus: getStatus, currentGame: currentGame, picksInGame: picksInGame,
     bansInGame: bansInGame, pickedIds: pickedIds, pickedInGame: pickedInGame,
     findPickGame: findPickGame, roleNeeds: roleNeeds, seriesSlots: seriesSlots,
-    sharedPool: sharedPool, matchSlots: matchSlots, computeCoverage: computeCoverage, describeCoverage: describeCoverage,
+    sharedPool: sharedPool, matchSlots: matchSlots, computeCoverage: computeCoverage, describeCoverage: describeCoverage, completionPlan: completionPlan,
     coverageSummary: coverageSummary, openRoles: openRoles, validateAction: validateAction,
     rankRecommendations: rankRecommendations, applyAction: applyAction, completeGame: completeGame,
     candidatesFor: candidatesFor, allLegalForTurn: allLegalForTurn, availabilityByRole: availabilityByRole,

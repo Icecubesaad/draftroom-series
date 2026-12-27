@@ -327,6 +327,19 @@
   .path-warning.fragile { border-left-color: var(--bronze); color: #E7D8CF; }
   .path-warning.critical { border-left-color: #F4B08A; color: #F8D4BE; }
   .path-error { margin: 0; padding: 8px 0; color: #F4B08A; font-size: 12px; line-height: 1.4; }
+  .completion { margin: 7px 0 8px; padding-top: 6px; border-top: 1px solid var(--rule); }
+  .completion-title { color: var(--lilac); font-size: 10.5px; font-weight: 700; line-height: 1.3; }
+  .completion-note { margin: 1px 0 4px; color: var(--muted); font-size: 10px; line-height: 1.3; }
+  .completion p { margin: 3px 0 0; color: #F8D4BE; font-size: 11px; line-height: 1.35; }
+  .completion.impossible .completion-title { color: #F4B08A; }
+  .cmp-team { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; margin-top: 4px; font-size: 10.5px; line-height: 1.3; }
+  .cmp-team-name { display: inline-flex; align-items: center; gap: 4px; min-width: 38px; color: var(--lilac); font-weight: 700; }
+  .cmp-team.red .cmp-team-name { color: var(--bronze-text); }
+  .cmp-team-name i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .cmp-role { display: inline-flex; align-items: center; gap: 3px; padding: 1px 4px 1px 0; color: var(--muted); white-space: nowrap; }
+  .cmp-role .role-mark { width: 12px; height: 12px; }
+  .cmp-role b { color: var(--white); font-weight: 650; }
+  #preview .completion { margin: 8px 0 0; }
   .matrix-wrap { margin-top: 12px; border: 1px solid var(--rule); overflow-x: auto; }
   .matrix-wrap:focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; }
   table.matrix { width: 100%; border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; }
@@ -489,6 +502,7 @@
 #both-sides p{margin:0 0 8px}
 #both-sides div{margin:10px 0}
 #both-sides strong{color:var(--iris-text)}
+#both-sides .cc-completion{display:block;margin-top:3px;color:var(--lilac)}
 #both-sides div+div strong{color:var(--bronze-text)}
 #both-sides .btn{min-height:34px}#final-ban[hidden]{display:none}
 .header-actions{flex-wrap:wrap}

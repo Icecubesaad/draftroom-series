@@ -392,6 +392,28 @@
     renderPreview();
   }
 
+  function completionTeamHtml(plan, team) {
+    var rows = plan.teams[team] || [];
+    if (!rows.length) return '';
+    var html = '<div class="cmp-team ' + team + '"><span class="cmp-team-name"><i aria-hidden="true"></i>' + cap(team) + '</span>';
+    rows.forEach(function (row) {
+      html += '<span class="cmp-role">' + roleIcon(row.role) + '<span>' + roleLabel(row.role) + '</span><b>' + esc(row.championName) + '</b></span>';
+    });
+    return html + '</div>';
+  }
+
+  function completionBlock(plan) {
+    if (!plan || !plan.available) return '';
+    if (!plan.possible) {
+      return '<div class="completion impossible" role="status"><div class="completion-title">No legal completion</div><p>' + esc(plan.reason) + '</p></div>';
+    }
+    if (!plan.teams.blue.length && !plan.teams.red.length) return '';
+    return '<div class="completion" role="group" aria-label="One legal completion of the open roles, with distinct champions across both teams">' +
+      '<div class="completion-title">One legal completion</div>' +
+      '<div class="completion-note">Open roles, distinct champions across both teams</div>' +
+      completionTeamHtml(plan, 'blue') + completionTeamHtml(plan, 'red') + '</div>';
+  }
+
   function renderPreview() {
     var s = S();
     var st = E.getStatus(s);
@@ -420,7 +442,7 @@
     var lead = turn.type === 'ban'
       ? 'If ' + cap(turn.team) + ' bans ' + esc(champ.name) + ', ' + cap(res.focusTeam) + ' '
       : 'If ' + cap(turn.team) + ' picks ' + esc(champ.name) + ' for ' + roleLabel(role) + ', ';
-    $('preview').innerHTML = '<b>' + lead + '</b>' + esc(res.verdict) + ' <span class="' + cls + '">' + esc(res.warning) + '</span>';
+    $('preview').innerHTML = '<b>' + lead + '</b>' + esc(res.verdict) + ' <span class="' + cls + '">' + esc(res.warning) + '</span>' + completionBlock(res.completion);
   }
 
   /* ---------- draft board ---------- */
@@ -650,6 +672,7 @@
       '<div class="path-tag">Path ' + label + '</div>' +
       '<div class="path-action"><span class="verb">' + esc(verb) + '</span>' + esc(res.champion.name) + '</div>' +
       '<p class="verdict ' + verdictClass + '">' + esc(res.verdict) + '</p>' +
+      completionBlock(res.completion) +
       '<div class="path-roles" aria-label="Remaining legal champions by role after Path ' + label + '">' + rolesHtml + '</div>' +
       '<p class="path-warning ' + warningClass + '">' + esc(res.warning) + '</p>' +
       '</article>';
@@ -659,7 +682,7 @@ function coachView(resA,resB) {
     const host=$('both-sides');
     host.hidden=!resA || !resB || resA.champion.id===resB.champion.id;
     if(host.hidden)return;
-    const rows=[resA,resB].map(res=>({name:res.champion.name, net:E.sharedPool(res.post)}));
+    const rows=[resA,resB].map(res=>({name:res.champion.name, net:E.sharedPool(res.post), completion:res.completion}));
     const turn=E.getStatus(S()).turn;
     const label=turn.type==='ban'?'Ban ':'Pick ';
     const line = ({name,net})=>label+name+' · '+net.matched+'/'+net.total+' slots';
@@ -669,17 +692,25 @@ function coachView(resA,resB) {
       if(!net.critical.length)return 'No single champion is essential.';
       return 'Must keep '+net.critical.join(', ')+'.';
     }
+    function completionText(plan){
+      if(!plan||!plan.available)return 'Current-game completion: not fixed while bans remain.';
+      if(!plan.possible)return 'Current-game completion: impossible. '+plan.reason;
+      const side=team=>(plan.teams[team]||[]).map(r=>roleLabel(r.role)+' '+r.championName).join(', ');
+      const blue=side('blue'),red=side('red');
+      if(!blue&&!red)return 'Current-game completion: all ten roles filled.';
+      return 'Current-game completion. Blue: '+(blue||'filled')+'. Red: '+(red||'filled')+'.';
+    }
     const safe=rows.filter(x=>x.net.matched===x.net.total);
     const title=safe.length===1?label+safe[0].name+' to keep both lineups possible':safe.length?'Both paths leave a legal lineup':'Neither path fills every role';
     host.innerHTML='<h3>'+esc(title)+'</h3><p>Across both teams, each champion counts once. Assumes no further bans.</p>'+
-      rows.map(x=>'<div><strong>'+esc(line(x))+'</strong><br>'+esc(reason(x.net))+'</div>').join('')+
+      rows.map(x=>'<div><strong>'+esc(line(x))+'</strong><br>'+esc(reason(x.net))+'<span class="cc-completion">'+esc(completionText(x.completion))+'</span></div>').join('')+
       '<button type="button" class="btn" id="coach-notes">Save comparison</button>';
     $('coach-notes').onclick=()=>{
       const s=S();
       const content=['# Game '+s.games.length+' · '+s.blue.name+' vs '+s.red.name,
         'Turn '+(E.currentGame(s).actions.length+1)+' · '+cap(turn.team)+' to '+turn.type,
         title,'Each champion counts once across both teams. Assumes no further bans.',
-        ...rows.map(x=>line(x)+' — '+reason(x.net)),
+        ...rows.map(x=>line(x)+' — '+reason(x.net)+'\n'+completionText(x.completion)),
         'Draft history',...s.games.map((g,i)=>'Game '+(i+1)+' — '+g.actions.map(a=>a.team+' '+a.type+' '+a.champion+(a.role?' ('+a.role+')':'')).join(', '))
       ].join('\n\n');
       const url=URL.createObjectURL(new Blob([content],{type:'text/markdown;charset=utf-8'}));
