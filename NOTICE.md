@@ -4,6 +4,9 @@
 
 The draft engine, matching coverage analysis, interface code, SVG role marks, copy, sample data, tests and documentation in this folder were created for this entry. The original code and documentation are released under the MIT License in `LICENSE`.
 
+This license covers original code and documentation only. League of Legends
+champion names and other third-party marks are not licensed by this file.
+
 ## Third-party names and game references
 
 - **League of Legends** and the names of its champions are trademarks or registered trademarks of Riot Games, Inc. Draftroom uses champion names only as text in a drafting exercise. It includes no game art, icons, logos, audio, client files, item data, esports team marks, player images or other proprietary assets.
